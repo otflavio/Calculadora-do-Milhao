@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { CalculationInput, CalculationResult, RateType } from './types';
 import { calculateCompoundInterest } from './services/calculationService';
@@ -23,7 +22,7 @@ const InputField: React.FC<{
         type="number"
         name={id}
         id={id}
-        className="block w-full rounded-md border border-gray-300 bg-white text-gray-900 pl-10 pr-4 focus:border-red-500 focus:ring-red-500 sm:text-sm py-2"
+        className="block w-full rounded-md border border-gray-300 bg-white text-gray-900 pl-10 pr-4 focus:border-[#2C3FA5] focus:ring-[#2C3FA5] sm:text-sm py-2"
         placeholder="0.00"
         value={value}
         onChange={onChange}
@@ -97,7 +96,7 @@ const App: React.FC = () => {
                       name="interestRate"
                       id="interestRate"
                       step="0.01"
-                      className="block w-full flex-1 rounded-none rounded-l-md border border-r-0 border-gray-300 bg-white text-gray-900 focus:border-red-500 focus:ring-red-500 sm:text-sm px-3 py-2"
+                      className="block w-full flex-1 rounded-none rounded-l-md border border-r-0 border-gray-300 bg-white text-gray-900 focus:border-[#2C3FA5] focus:ring-[#2C3FA5] sm:text-sm px-3 py-2"
                       placeholder="8.0"
                       value={interestRate}
                       onChange={(e) => setInterestRate(e.target.value)}
@@ -112,17 +111,17 @@ const App: React.FC = () => {
                     Tipo de taxa
                   </label>
                   <div className="mt-1 flex rounded-md">
-                    <button type="button" onClick={() => setRateType(RateType.Anual)} className={`w-1/2 py-2 text-sm font-medium rounded-l-md transition-colors ${rateType === RateType.Anual ? 'bg-red-800 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'}`}>
+                    <button type="button" onClick={() => setRateType(RateType.Anual)} className={`w-1/2 py-2 text-sm font-medium rounded-l-md transition-colors ${rateType === RateType.Anual ? 'bg-[#2C3FA5] text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'}`}>
                       Anual
                     </button>
-                    <button type="button" onClick={() => setRateType(RateType.Mensal)} className={`w-1/2 py-2 text-sm font-medium rounded-r-md transition-colors ${rateType === RateType.Mensal ? 'bg-red-800 text-white' : 'bg-white text-gray-700 border border-r-0 border-gray-300 hover:bg-gray-50'}`}>
+                    <button type="button" onClick={() => setRateType(RateType.Mensal)} className={`w-1/2 py-2 text-sm font-medium rounded-r-md transition-colors ${rateType === RateType.Mensal ? 'bg-[#2C3FA5] text-white' : 'bg-white text-gray-700 border border-r-0 border-gray-300 hover:bg-gray-50'}`}>
                       Mensal
                     </button>
                   </div>
                 </div>
               </div>
               <div className="pt-2">
-                <button type="submit" disabled={isLoading} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-700 hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-red-400 disabled:cursor-not-allowed">
+                <button type="submit" disabled={isLoading} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#2C3FA5] hover:bg-[#223080] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2C3FA5] disabled:bg-[#596ab8] disabled:cursor-not-allowed">
                   {isLoading ? 'Calculando...' : 'Calcular'}
                 </button>
               </div>
@@ -131,7 +130,7 @@ const App: React.FC = () => {
           
           {isLoading && (
               <div className="text-center py-10">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-700 mx-auto"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2C3FA5] mx-auto"></div>
                 <p className="mt-4 text-gray-600">Analisando projeções...</p>
               </div>
           )}

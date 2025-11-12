@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine } from 'recharts';
 import { CalculationResult, AnnualData } from '../types';
@@ -23,11 +22,11 @@ const formatYearsAndMonths = (totalMonths: number) => {
 };
 
 const ResultCard: React.FC<{ title: string; value: string; isPrimary?: boolean; }> = ({ title, value, isPrimary = false }) => {
-    const primaryClasses = "bg-red-800 text-white";
+    const primaryClasses = "bg-[#2C3FA5] text-white";
     const defaultClasses = "bg-white text-gray-800 border border-gray-200";
     return (
         <div className={`p-6 rounded-lg shadow-md text-center ${isPrimary ? primaryClasses : defaultClasses}`}>
-            <p className={`text-sm ${isPrimary ? 'text-red-100' : 'text-gray-500'}`}>{title}</p>
+            <p className={`text-sm ${isPrimary ? 'text-blue-100' : 'text-gray-500'}`}>{title}</p>
             <p className="text-2xl font-bold">{value}</p>
         </div>
     );
@@ -69,7 +68,7 @@ const AnnualTable: React.FC<{ data: AnnualData[] }> = ({ data }) => (
 const ResultsDisplay: React.FC<{ result: CalculationResult }> = ({ result }) => {
   const { timeToTargetMonths, finalAmount, totalInvested, totalInterest, compositionData, evolutionData, annualBreakdown } = result;
 
-  const COLORS = ['#4A5568', '#B91C1C'];
+  const COLORS = ['#4A5568', '#2C3FA5'];
   const powerOfCompoundInterest = totalInvested > 0 ? (totalInterest / totalInvested) * 100 : 0;
   
   return (
@@ -115,9 +114,9 @@ const ResultsDisplay: React.FC<{ result: CalculationResult }> = ({ result }) => 
                         <p className="text-xl font-bold text-gray-800">{formatCurrency(totalInvested)}</p>
                         <p className="text-sm text-gray-600">{((totalInvested/finalAmount)*100).toFixed(1)}% do total</p>
                     </div>
-                     <div className="p-4 border-l-4 border-red-700 bg-red-50 rounded-r-lg">
+                     <div className="p-4 border-l-4 border-[#2C3FA5] bg-blue-50 rounded-r-lg">
                         <p className="text-gray-500">Total em Juros</p>
-                        <p className="text-xl font-bold text-red-800">{formatCurrency(totalInterest)}</p>
+                        <p className="text-xl font-bold text-[#2C3FA5]">{formatCurrency(totalInterest)}</p>
                         <p className="text-sm text-gray-600">{((totalInterest/finalAmount)*100).toFixed(1)}% do total</p>
                     </div>
                     <div className="p-4 border-l-4 border-green-600 bg-green-50 rounded-r-lg">
@@ -147,7 +146,7 @@ const ResultsDisplay: React.FC<{ result: CalculationResult }> = ({ result }) => 
                         <Tooltip formatter={(value: number) => formatCurrency(value)} />
                         <Legend />
                         <ReferenceLine y={1000000} label={{ value: "Meta R$ 1 Milhão", position: 'insideTopLeft' }} stroke="gray" strokeDasharray="3 3" />
-                        <Line type="monotone" dataKey="totalAcumulado" name="Total Acumulado" stroke="#B91C1C" strokeWidth={2} dot={{r: 4}} activeDot={{r: 6}}/>
+                        <Line type="monotone" dataKey="totalAcumulado" name="Total Acumulado" stroke="#2C3FA5" strokeWidth={2} dot={{r: 4}} activeDot={{r: 6}}/>
                         <Line type="monotone" dataKey="valorInvestido" name="Valor Investido" stroke="#1F2937" strokeWidth={2} />
                         <Line type="monotone" dataKey="totalJuros" name="Total em Juros" stroke="#F59E0B" strokeWidth={2} />
                     </LineChart>
